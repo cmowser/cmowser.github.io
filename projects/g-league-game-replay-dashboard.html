@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>G League Live Game Dashboard | Christian Mowser</title>
+    <link rel="stylesheet" href="../assets/styles.css" />
+  </head>
+  <body>
+    <header class="project-hero">
+      <div class="inner">
+        <a class="back-link" href="../index.html">← Back to portfolio</a>
+        <p class="project-meta">Live game operations · Sportradar play-by-play replay</p>
+        <h1>G League Live Game Dashboard</h1>
+        <p class="lede">A team-perspective decision-support dashboard that replays a complete G League game and turns the event feed into live score flow, lineup, shot, workload, and manually tracked context.</p>
+        <div class="actions">
+          <a class="button primary" href="https://g-league-live-game-dashboard.streamlit.app/" target="_blank" rel="noopener">Launch live dashboard</a>
+        </div>
+      </div>
+    </header>
+    <main class="case-study">
+      <h2>What it does</h2>
+      <p>The dashboard recreates a live bench and video-room workflow using an archived Oklahoma City Blue–Sioux Falls Skyforce game. Selecting either team changes the visual identity and reframes every chart from that team’s perspective. A game-timeline control lets the user move through the event feed as though the game were unfolding live.</p>
+      <figure class="dashboard-preview">
+        <a href="https://g-league-live-game-dashboard.streamlit.app/" target="_blank" rel="noopener">
+          <img class="report-visual" src="../assets/g_league_live_dashboard.png" alt="G League Live Game Dashboard showing the score timeline and highlighted runs" />
+        </a>
+        <figcaption>Team-perspective replay with score margin, run highlights, kills, and a scrub-able game timeline.</figcaption>
+      </figure>
+      <h2>Decision-support views</h2>
+      <div class="capability-grid">
+        <article><h3>Runs and lineups</h3><p>Highlights unanswered scoring runs, defensive kills, current players on court, lineup stints, and individual or unit plus-minus.</p></article>
+        <article><h3>Demand context</h3><p>Combines official minutes with season-relative pace and continuous stint/rest weighting to identify unusually light or heavy minute-demand.</p></article>
+        <article><h3>Shots and manual stats</h3><p>Maps shot locations and gives an analyst a prototype workflow for tracking one staff-defined statistic across multiple players.</p></article>
+      </div>
+      <h2>Data and implementation</h2>
+      <p>The replay uses a captured Sportradar play-by-play and official game box score. On-court snapshots reconstruct lineup intervals, while 2023–24 G League game logs provide team pace and player workload context. The app is implemented in Python, pandas, Plotly, and Streamlit.</p>
+      <div class="actions">
+        <a class="button primary" href="https://g-league-live-game-dashboard.streamlit.app/" target="_blank" rel="noopener">Open the dashboard</a>
+      </div>
+    </main>
+  </body>
+</html>

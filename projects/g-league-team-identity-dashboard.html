@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>G League Team Identity Dashboard | Christian Mowser</title>
+    <link rel="stylesheet" href="../assets/styles.css" />
+  </head>
+  <body>
+    <header class="project-hero">
+      <div class="inner">
+        <a class="back-link" href="../index.html">← Back to portfolio</a>
+        <p class="project-meta">Team scouting · 2025–26 NBA G League</p>
+        <h1>G League Team Identity Dashboard</h1>
+        <p class="lede">An interactive scouting dashboard for understanding how every G League team plays, which traits separate its wins and losses, and how those tendencies shape an upcoming matchup.</p>
+        <div class="actions">
+          <a class="button primary" href="https://g-league-team-identity-dashboard.streamlit.app/" target="_blank" rel="noopener">Launch team dashboard</a>
+        </div>
+      </div>
+    </header>
+    <main class="case-study">
+      <h2>What it does</h2>
+      <p>The dashboard condenses season-long public data into a coaching-oriented team profile. Users can select any G League team, season segment, or custom game window; the interface adopts that team’s colors and updates every comparison, trend, player, lineup, and matchup view.</p>
+      <figure class="dashboard-preview">
+        <a href="https://g-league-team-identity-dashboard.streamlit.app/" target="_blank" rel="noopener">
+          <img class="report-visual" src="../assets/g_league_team_identity_dashboard.png" alt="G League Team Identity Dashboard showing the Iowa Wolves team identity metrics and big rocks" />
+        </a>
+        <figcaption>Identity view with team context, ranked core metrics, actionable win/loss splits, and Four Factors.</figcaption>
+      </figure>
+      <h2>Scouting workflow</h2>
+      <div class="capability-grid">
+        <article><h3>Identity and matchup</h3><p>Surfaces the team’s core profile, actionable “Big Rocks,” Four Factors, opponent alignment, matchup advantages, and a concise scout read.</p></article>
+        <article><h3>Team style and performance</h3><p>Explores shot profile, trends, scoring runs, four-minute quarter segments, clutch possessions, and game-by-game timelines.</p></article>
+        <article><h3>Players and lineups</h3><p>Summarizes per-game player production, role indicators, official lineup performance, box scores, and trusted lineup validation.</p></article>
+      </div>
+      <h2>Data and implementation</h2>
+      <p>The app is powered by official public G League game logs, player statistics, play-by-play events, shot coordinates, and lineup endpoints stored in reproducible DuckDB marts. It is implemented with Python, pandas, Plotly, DuckDB, and Streamlit.</p>
+      <div class="actions">
+        <a class="button primary" href="https://g-league-team-identity-dashboard.streamlit.app/" target="_blank" rel="noopener">Open the dashboard</a>
+      </div>
+    </main>
+  </body>
+</html>

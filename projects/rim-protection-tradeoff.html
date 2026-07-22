@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prioritizing Rim Protection (CEBL) | Christian Mowser</title>
+    <link rel="stylesheet" href="../assets/styles.css" />
+  </head>
+  <body>
+    <header class="project-hero">
+      <div class="inner">
+        <a class="back-link" href="../index.html">← Back to portfolio</a>
+        <p class="project-meta">Shot replacement strategy · CEBL · 2019-2025</p>
+        <h1>Prioritizing Rim Protection and Shot Replacement Predictions (CEBL)</h1>
+      </div>
+    </header>
+    <main class="case-study">
+      <h2>Major Conclusion</h2>
+      <p>The cost of rim protection is primarily giving up unguarded catch-and-shoot 3s, not off-the-dribble 3s, however this trade-off appears to be a net-positive for defenses.</p>
+      <ul><li>For all CEBL seasons (2019-2025), the data shows that only 15.8% of the shots that replace rim attempts are 3PTA.</li></ul>
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/report-images/rim-000.png" alt="Estimated replacement shot map for each rim attempt removed" />
+      </figure>
+      <p>If we break down the total efficiency tradeoff, it favors rim protection:</p>
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/report-images/rim-001.png" alt="Estimated points tradeoff per rim attempt removed" />
+      </figure>
+      <ul><li>Net PPS given up decreases by -0.511 (better outcome for the defense).</li></ul>
+
+      <h2>Using Synergy Data</h2>
+      <p>Using Synergy data for the 2025 season, we can explore the types of 3PTA given up when removing rim attempts:</p>
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/report-images/rim-002.png" alt="Synergy three-point tradeoff per rim attempt removed" />
+      </figure>
+      <p>The major finding is that for each rim attempt removed, the 2025 model estimates 0.464 additional catch-and-shoot threes, with the majority of them being unguarded. However, average PPS shows the trade-off favors rim protection across shot replacement scenarios:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Shot Type</th><th>PPS</th></tr></thead>
+          <tbody>
+            <tr><td>Rim Attempt</td><td>1.309</td></tr>
+            <tr><td>Unguarded C&amp;S 3PA</td><td>1.147</td></tr>
+            <tr><td>Guarded C&amp;S 3PA</td><td>0.985</td></tr>
+            <tr><td>Off-the-Dribble 3PA</td><td>0.914</td></tr>
+            <tr><td>Short 2 (4-10 ft)</td><td>0.769</td></tr>
+            <tr><td>Midrange</td><td>0.737</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Recommendation: Lean into rim protection, but not at all costs</h2>
+      <ul>
+        <li>Accept the spike in 3pt volume.</li>
+        <li>Monitor unguarded C&amp;S 3s. If a rim attempt becomes a 3PA, the trade-off is negative if the shooter hits &gt;43.6%.</li>
+      </ul>
+      <p><em>Note that using historical data, there is no correlation between OPP free-throw rate and OPP rim-attempts, therefore FTR or other free throw metrics are not taken into account in the report.</em></p>
+
+      <h2>Appendix A: How OPP Rim-Rate Relates to Catch-And-Shoot 3PA and Defensive Rating (2025)</h2>
+      <p>There is a correlation between rim rate and catch-and-shoot 3PTA allowed, demonstrating the clear tradeoff in priorities. However, the correlation coefficient for OPP Rim-Rate and Defensive Rating is 0.351, meaning that the teams with a lower OPP rim rate tend to have a better defensive rating.</p>
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/report-images/rim-003.png" alt="Rim rate allowed versus catch-and-shoot three-point attempts allowed" />
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Team</th><th>Rim Rate Allowed</th><th>Estimated Defensive Rating</th></tr></thead>
+          <tbody>
+            <tr><td>Calgary Surge</td><td>23.60%</td><td>99.9</td></tr>
+            <tr><td>Scarborough Shooting Stars</td><td>31.20%</td><td>104.2</td></tr>
+            <tr><td>Vancouver Bandits</td><td>27.70%</td><td>104.8</td></tr>
+            <tr><td>Niagara River Lions</td><td>26.90%</td><td>106.2</td></tr>
+            <tr><td>Edmonton Stingers</td><td>27.20%</td><td>107.6</td></tr>
+            <tr><td>Winnipeg Sea Bears</td><td>34.40%</td><td>108</td></tr>
+            <tr><td>Montreal Alliance</td><td>31.30%</td><td>108.9</td></tr>
+            <tr><td>Ottawa BlackJacks</td><td>33.20%</td><td>110.6</td></tr>
+            <tr><td>Saskatchewan Rattlers</td><td>27.10%</td><td>112.2</td></tr>
+            <tr><td>Brampton Honey Badgers</td><td>27.50%</td><td>112.8</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Appendix B: Rim Rate vs 3PTA rate for every season*</h2>
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/report-images/rim-004.png" alt="Rim rate versus three-point attempt rate allowed by CEBL season" />
+      </figure>
+      <ul><li>The data shows that for each season, while teams that have a lower OPP rim rate give up more threes, the rate at which those looks are converted into 3PTA is relatively low in recent seasons.</li></ul>
+      <p><em>*The 2020 (Covid) season is removed as the sample-size is significantly smaller, introducing greater variance.</em></p>
+    </main>
+  </body>
+</html>

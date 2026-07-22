@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pace &amp; Winning in the CEBL | Christian Mowser</title>
+    <link rel="stylesheet" href="../assets/styles.css" />
+  </head>
+  <body>
+    <header class="project-hero">
+      <div class="inner">
+        <a class="back-link" href="../index.html">← Back to portfolio</a>
+        <p class="project-meta">Strategy report · CEBL · 2019-2025</p>
+        <h1>Pace &amp; Winning in the CEBL</h1>
+      </div>
+    </header>
+    <main class="case-study">
+      <h2>Executive Summary:</h2>
+      <p>Analysis of CEBL team performance indicates there is a consistent positive relationship between pace and winning, with stronger effects observed in more recent seasons.</p>
+      <ul>
+        <li>A pace of 85+ poss/40 mins is considered optimal, which represents the fastest 10% of all CEBL teams historically.</li>
+      </ul>
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/report-images/pace-000.png" alt="Estimated pace range that maximizes CEBL win probability" />
+      </figure>
+      <ul>
+        <li>Modeling suggests we haven’t found the “upper limit” of pace (where predicted win percentage decreases as pace increases) in the CEBL, Calgary pushed the max to 88.2 poss/40 mins last season.</li>
+      </ul>
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/report-images/pace-001.png" alt="Predicted CEBL win percentage by pace band" />
+      </figure>
+
+      <h2>Methodology:</h2>
+      <p>Possessions/game were estimated (FGA - ORB + TO + 0.44*FTA) and normalized to 40 mins as no pace metric was available.</p>
+      <p>Bias was used towards recent seasons, as the style-of-play in the CEBL has evolved along with the league.</p>
+      <ul><li>0.70 season-over-season decay for weighting.</li></ul>
+      <p>Pace banding was created using:</p>
+      <ul>
+        <li>The bottom 10th percentile</li>
+        <li>The 11th-25th percentile</li>
+        <li>The middle 50 percent</li>
+        <li>The 75th to 89th percentile</li>
+        <li>The 90th percentile (top 10%)</li>
+      </ul>
+
+      <h2>Limitations:</h2>
+      <p>Pace estimation cannot take into account differences in target-time length, it is assumed every game is 40 mins.</p>
+      <ul><li>Play-by-play data does not include a running clock for target-time possessions, it is frozen at the value target-time started.</li></ul>
+
+      <h2>Appendix A: Season-by-season pace vs win%</h2>
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/report-images/pace-002.png" alt="CEBL pace and win percentage by season from 2020 through 2022" />
+      </figure>
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/report-images/pace-003.png" alt="CEBL pace and win percentage by season from 2023 through 2025" />
+      </figure>
+      <ul>
+        <li>The league has progressively gotten faster each year.</li>
+        <li>Each season showed a positive relationship between pace and win%, especially in the most recent season.</li>
+      </ul>
+
+      <h2>Appendix B: Best High and Low Pace Seasons</h2>
+      <h3>Best High-Pace Seasons</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>season</th><th>team</th><th>pace</th><th>win_pct</th></tr></thead>
+          <tbody>
+            <tr><td>2025</td><td>Vancouver Bandits</td><td>85.43</td><td>79.2%</td></tr>
+            <tr><td>2025</td><td>Calgary Surge</td><td>88.21</td><td>70.8%</td></tr>
+            <tr><td>2024</td><td>Vancouver Bandits</td><td>84.94</td><td>70.0%</td></tr>
+            <tr><td>2020</td><td>Fraser Valley Bandits</td><td>83.85</td><td>66.7%</td></tr>
+            <tr><td>2024</td><td>Edmonton Stingers</td><td>83.59</td><td>65.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul><li>4/5 of the best high-pace seasons have happened in the past two years.</li></ul>
+
+      <h3>Best Low-Pace Seasons</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>season</th><th>team</th><th>pace</th><th>win_pct</th></tr></thead>
+          <tbody>
+            <tr><td>2021</td><td>Edmonton Stingers</td><td>79.77</td><td>92.9%</td></tr>
+            <tr><td>2022</td><td>Hamilton Honey Badgers</td><td>79.36</td><td>70.0%</td></tr>
+            <tr><td>2021</td><td>Hamilton Honey Badgers</td><td>79.47</td><td>64.3%</td></tr>
+            <tr><td>2022</td><td>Scarborough Shooting Stars</td><td>79.61</td><td>60.0%</td></tr>
+            <tr><td>2022</td><td>Fraser Valley Bandits</td><td>79.09</td><td>60.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>All of the best low-pace seasons happened in 2021 and 2022.</li>
+        <li>Every team in the top 5 “low-pace” season was still in the middle-third for pace within their respective season.</li>
+      </ul>
+      <p>While teams saw success a few years ago with playing at a lower pace, the CEBL in recent years sees that the teams that play faster, win more.</p>
+    </main>
+  </body>
+</html>

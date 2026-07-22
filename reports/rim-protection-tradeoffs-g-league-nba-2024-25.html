@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.35">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Prioritizing Rim Protection and Shot Replacement Predictions</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="rim_protection_tradeoffs_g_league_nba_2024_25_files/libs/clipboard/clipboard.min.js"></script>
+<script src="rim_protection_tradeoffs_g_league_nba_2024_25_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="rim_protection_tradeoffs_g_league_nba_2024_25_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="rim_protection_tradeoffs_g_league_nba_2024_25_files/libs/quarto-html/popper.min.js"></script>
+<script src="rim_protection_tradeoffs_g_league_nba_2024_25_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="rim_protection_tradeoffs_g_league_nba_2024_25_files/libs/quarto-html/anchor.min.js"></script>
+<link href="rim_protection_tradeoffs_g_league_nba_2024_25_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="rim_protection_tradeoffs_g_league_nba_2024_25_files/libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="rim_protection_tradeoffs_g_league_nba_2024_25_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="rim_protection_tradeoffs_g_league_nba_2024_25_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="rim_protection_tradeoffs_g_league_nba_2024_25_files/libs/bootstrap/bootstrap-67270d1595a62d14f123c043d4fb2f18.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="../report-house-style.css">
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Prioritizing Rim Protection and Shot Replacement Predictions</h1>
+<p class="subtitle lead">NBA G League vs NBA · 2024–25</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+.quarto-figure, .cell-output-display {
+  overflow: visible;
+}
+
+figure img {
+  max-width: 100%;
+  height: auto;
+}
+</style>
+<section id="major-conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="major-conclusion">Major Conclusion</h2>
+<p>The 2024-25 G League and NBA samples both support the same broad strategic point: taking away rim attempts usually does not remove shots from the possession ecosystem. It pushes attempts somewhere else, most often toward threes or longer jumpers.</p>
+<div class="cell" data-tbl-cap="League-level rim protection tradeoff summary" data-execution_count="3">
+<details class="code-fold">
+<summary>Show analysis code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>summary.style.<span class="bu">format</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Avg Opp Rim Rate"</span>: <span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Avg Opp Replacement Rate"</span>: <span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Rim to 3 Corr"</span>: <span class="st">"</span><span class="sc">{:.3f}</span><span class="st">"</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"3PA Replacement per Rim Removed"</span>: <span class="st">"</span><span class="sc">{:.3f}</span><span class="st">"</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Rim to DefRtg Corr"</span>: <span class="st">"</span><span class="sc">{:.3f}</span><span class="st">"</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Replacement PPS Delta"</span>: <span class="st">"</span><span class="sc">{:.3f}</span><span class="st">"</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="summary-table" class="cell-output cell-output-display" data-execution_count="3">
+<style type="text/css">
+</style>
+
+<table id="T_a842c" class="caption-top table table-sm table-striped small">
+<caption>League-level rim protection tradeoff summary</caption>
+<thead>
+<tr class="header">
+<th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th id="T_a842c_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">League</th>
+<th id="T_a842c_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Teams</th>
+<th id="T_a842c_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Avg Opp Rim Rate</th>
+<th id="T_a842c_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Avg Opp Replacement Rate</th>
+<th id="T_a842c_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Rim to 3 Corr</th>
+<th id="T_a842c_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">3PA Replacement per Rim Removed</th>
+<th id="T_a842c_level0_col6" class="col_heading level0 col6" data-quarto-table-cell-role="th">Rim to DefRtg Corr</th>
+<th id="T_a842c_level0_col7" class="col_heading level0 col7" data-quarto-table-cell-role="th">Replacement PPS Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th id="T_a842c_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">0</th>
+<td id="T_a842c_row0_col0" class="data row0 col0">NBA G League</td>
+<td id="T_a842c_row0_col1" class="data row0 col1">31</td>
+<td id="T_a842c_row0_col2" class="data row0 col2">30.5%</td>
+<td id="T_a842c_row0_col3" class="data row0 col3">41.4%</td>
+<td id="T_a842c_row0_col4" class="data row0 col4">-0.139</td>
+<td id="T_a842c_row0_col5" class="data row0 col5">0.074</td>
+<td id="T_a842c_row0_col6" class="data row0 col6">-0.071</td>
+<td id="T_a842c_row0_col7" class="data row0 col7">-0.423</td>
+</tr>
+<tr class="even">
+<th id="T_a842c_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">1</th>
+<td id="T_a842c_row1_col0" class="data row1 col0">NBA</td>
+<td id="T_a842c_row1_col1" class="data row1 col1">30</td>
+<td id="T_a842c_row1_col2" class="data row1 col2">27.9%</td>
+<td id="T_a842c_row1_col3" class="data row1 col3">42.1%</td>
+<td id="T_a842c_row1_col4" class="data row1 col4">-0.259</td>
+<td id="T_a842c_row1_col5" class="data row1 col5">0.163</td>
+<td id="T_a842c_row1_col6" class="data row1 col6">0.283</td>
+<td id="T_a842c_row1_col7" class="data row1 col7">-0.423</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Both league estimates now use bounded shot zones from play-by-play coordinates. The NBA side is reconstructed by joining the existing shot files to the NBA static schedule and the season-level player-team table, which matched 100.0% of NBA shot attempts.</p>
+</section>
+<section id="tradeoff-view" class="level2">
+<h2 class="anchored" data-anchor-id="tradeoff-view">Tradeoff View</h2>
+<div id="cell-fig-rim-tradeoff" class="cell" data-fig-height="5.4" data-fig-width="14" data-execution_count="4">
+<details class="code-fold">
+<summary>Show analysis code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>combined <span class="op">=</span> pd.concat([g_profile, nba_profile], ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>palette <span class="op">=</span> {<span class="st">"NBA G League"</span>: <span class="st">"#d5a400"</span>, <span class="st">"NBA"</span>: <span class="st">"#1f77b4"</span>}</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="fl">5.4</span>), constrained_layout<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>combined, x<span class="op">=</span><span class="st">"opp_rim_rate"</span>, y<span class="op">=</span><span class="st">"opp_three_rate"</span>, hue<span class="op">=</span><span class="st">"league"</span>, palette<span class="op">=</span>palette, s<span class="op">=</span><span class="dv">70</span>, ax<span class="op">=</span>axes[<span class="dv">0</span>])</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> league, color <span class="kw">in</span> palette.items():</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    frame <span class="op">=</span> combined[combined[<span class="st">"league"</span>].eq(league)]</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    sns.regplot(data<span class="op">=</span>frame, x<span class="op">=</span><span class="st">"opp_rim_rate"</span>, y<span class="op">=</span><span class="st">"opp_three_rate"</span>, scatter<span class="op">=</span><span class="va">False</span>, color<span class="op">=</span>color, ax<span class="op">=</span>axes[<span class="dv">0</span>])</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"When Rim Attempts Go Down, What Comes Back?"</span>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_xlabel(<span class="st">"Opponent Rim Attempt Rate"</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Opponent 3PT Rate"</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].legend(title<span class="op">=</span><span class="st">""</span>, loc<span class="op">=</span><span class="st">"upper center"</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.18</span>), ncol<span class="op">=</span><span class="dv">2</span>, frameon<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>combined, x<span class="op">=</span><span class="st">"opp_rim_rate"</span>, y<span class="op">=</span><span class="st">"def_rtg"</span>, hue<span class="op">=</span><span class="st">"league"</span>, palette<span class="op">=</span>palette, s<span class="op">=</span><span class="dv">70</span>, ax<span class="op">=</span>axes[<span class="dv">1</span>], legend<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> league, color <span class="kw">in</span> palette.items():</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    frame <span class="op">=</span> combined[combined[<span class="st">"league"</span>].eq(league)]</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    sns.regplot(data<span class="op">=</span>frame, x<span class="op">=</span><span class="st">"opp_rim_rate"</span>, y<span class="op">=</span><span class="st">"def_rtg"</span>, scatter<span class="op">=</span><span class="va">False</span>, color<span class="op">=</span>color, ax<span class="op">=</span>axes[<span class="dv">1</span>])</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"Rim Rate Allowed vs Defensive Rating"</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"Opponent Rim Attempt Rate"</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">"Defensive Rating"</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    ax.xaxis.set_major_formatter(<span class="kw">lambda</span> x, _pos: <span class="ss">f"</span><span class="sc">{</span>x<span class="sc">:.0%}</span><span class="ss">"</span>)</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    ax.margins(x<span class="op">=</span><span class="fl">0.08</span>, y<span class="op">=</span><span class="fl">0.12</span>)</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].yaxis.set_major_formatter(<span class="kw">lambda</span> x, _pos: <span class="ss">f"</span><span class="sc">{</span>x<span class="sc">:.0%}</span><span class="ss">"</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-rim-tradeoff" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rim-tradeoff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rim_protection_tradeoffs_g_league_nba_2024_25_files/figure-html/fig-rim-tradeoff-output-1.png" width="1976" height="772" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rim-tradeoff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Opponent rim attempt rate compared with replacement perimeter volume and defensive rating.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>For every 1.0 percentage point reduction in opponent rim-attempt rate, the cross-team estimate is:</p>
+<ul>
+<li>G League: np.float64(0.074) percentage points of extra 3PA rate</li>
+<li>NBA: np.float64(0.163) percentage points of extra 3PA rate</li>
+</ul>
+</section>
+<section id="recommendation-prioritize-the-rim-but-not-at-all-costs" class="level2">
+<h2 class="anchored" data-anchor-id="recommendation-prioritize-the-rim-but-not-at-all-costs">Recommendation: Prioritize the Rim, but Not at All Costs</h2>
+<p>The replacement-shot mix is favorable when the attempts created away from the rim carry less value than the rim attempts removed. The public samples support accepting some additional perimeter volume while monitoring which teams and zones receive those replacement attempts.</p>
+<ul>
+<li>Accept a measured increase in three-point volume when it replaces rim attempts.</li>
+<li>Track whether the replacement shifts toward corner threes rather than above-the-break attempts.</li>
+<li>Treat the tradeoff as a shot-allocation decision, not evidence that all rim suppression is automatically good defense.</li>
+</ul>
+<section id="shot-value-tradeoff" class="level3">
+<h3 class="anchored" data-anchor-id="shot-value-tradeoff">Shot Value Tradeoff</h3>
+<div id="cell-fig-zone-efficiency" class="cell" data-fig-height="6.5" data-fig-width="13" data-execution_count="5">
+<details class="code-fold">
+<summary>Show analysis code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>eff <span class="op">=</span> pd.concat([g_eff, nba_eff], ignore_index<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="fl">6.5</span>), constrained_layout<span class="op">=</span><span class="va">True</span>, sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>g_order <span class="op">=</span> [<span class="st">"Rim"</span>, <span class="st">"Corner 3"</span>, <span class="st">"Above-Break 3"</span>, <span class="st">"Paint Non-Rim"</span>, <span class="st">"Midrange"</span>]</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>g_plot <span class="op">=</span> g_eff.copy()</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>sns.barplot(data<span class="op">=</span>g_plot, x<span class="op">=</span><span class="st">"zone"</span>, y<span class="op">=</span><span class="st">"pps"</span>, order<span class="op">=</span>g_order, color<span class="op">=</span>palette[<span class="st">"NBA G League"</span>], ax<span class="op">=</span>axes[<span class="dv">0</span>])</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"G League Bounded Zones"</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_xlabel(<span class="st">""</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Points Per Shot Allowed"</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].tick_params(axis<span class="op">=</span><span class="st">"x"</span>, rotation<span class="op">=</span><span class="dv">28</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>nba_order <span class="op">=</span> [<span class="st">"Rim"</span>, <span class="st">"Corner 3"</span>, <span class="st">"Above-Break 3"</span>, <span class="st">"Paint Non-Rim"</span>, <span class="st">"Midrange"</span>]</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>nba_plot <span class="op">=</span> nba_eff.copy()</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>sns.barplot(data<span class="op">=</span>nba_plot, x<span class="op">=</span><span class="st">"zone"</span>, y<span class="op">=</span><span class="st">"pps"</span>, order<span class="op">=</span>nba_order, color<span class="op">=</span>palette[<span class="st">"NBA"</span>], ax<span class="op">=</span>axes[<span class="dv">1</span>])</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"NBA Reconstructed Bounded Zones"</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">""</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">""</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].tick_params(axis<span class="op">=</span><span class="st">"x"</span>, rotation<span class="op">=</span><span class="dv">24</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    ax.axhline(<span class="fl">1.0</span>, color<span class="op">=</span><span class="st">"#666"</span>, linewidth<span class="op">=</span><span class="dv">1</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(<span class="dv">0</span>, <span class="bu">max</span>(eff[<span class="st">"pps"</span>].<span class="bu">max</span>() <span class="op">*</span> <span class="fl">1.18</span>, <span class="fl">1.35</span>))</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-zone-efficiency" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-zone-efficiency-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rim_protection_tradeoffs_g_league_nba_2024_25_files/figure-html/fig-zone-efficiency-output-1.png" width="1836" height="926" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-zone-efficiency-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Rim attempts are still the highest-value broad shot class in both samples.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-tbl-cap="Zone efficiency allowed" data-execution_count="6">
+<details class="code-fold">
+<summary>Show analysis code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>eff_view <span class="op">=</span> eff.assign(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    attempts<span class="op">=</span><span class="kw">lambda</span> d: d[<span class="st">"attempts"</span>].<span class="bu">round</span>(<span class="dv">0</span>).astype(<span class="bu">int</span>),</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    fg_pct<span class="op">=</span><span class="kw">lambda</span> d: d[<span class="st">"fg_pct"</span>],</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    pps<span class="op">=</span><span class="kw">lambda</span> d: d[<span class="st">"pps"</span>],</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>)[[<span class="st">"league"</span>, <span class="st">"zone"</span>, <span class="st">"attempts"</span>, <span class="st">"fg_pct"</span>, <span class="st">"pps"</span>]]</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>eff_view.style.<span class="bu">format</span>({<span class="st">"fg_pct"</span>: <span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>, <span class="st">"pps"</span>: <span class="st">"</span><span class="sc">{:.3f}</span><span class="st">"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="zone-efficiency-table" class="cell-output cell-output-display" data-execution_count="6">
+<style type="text/css">
+</style>
+
+<table id="T_2c41b" class="caption-top table table-sm table-striped small">
+<caption>Zone efficiency allowed</caption>
+<thead>
+<tr class="header">
+<th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th id="T_2c41b_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">league</th>
+<th id="T_2c41b_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">zone</th>
+<th id="T_2c41b_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">attempts</th>
+<th id="T_2c41b_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">fg_pct</th>
+<th id="T_2c41b_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">pps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th id="T_2c41b_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">0</th>
+<td id="T_2c41b_row0_col0" class="data row0 col0">NBA G League</td>
+<td id="T_2c41b_row0_col1" class="data row0 col1">Above-Break 3</td>
+<td id="T_2c41b_row0_col2" class="data row0 col2">28422</td>
+<td id="T_2c41b_row0_col3" class="data row0 col3">34.3%</td>
+<td id="T_2c41b_row0_col4" class="data row0 col4">1.030</td>
+</tr>
+<tr class="even">
+<th id="T_2c41b_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">1</th>
+<td id="T_2c41b_row1_col0" class="data row1 col0">NBA G League</td>
+<td id="T_2c41b_row1_col1" class="data row1 col1">Corner 3</td>
+<td id="T_2c41b_row1_col2" class="data row1 col2">10695</td>
+<td id="T_2c41b_row1_col3" class="data row1 col3">37.7%</td>
+<td id="T_2c41b_row1_col4" class="data row1 col4">1.130</td>
+</tr>
+<tr class="odd">
+<th id="T_2c41b_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">2</th>
+<td id="T_2c41b_row2_col0" class="data row2 col0">NBA G League</td>
+<td id="T_2c41b_row2_col1" class="data row2 col1">Midrange</td>
+<td id="T_2c41b_row2_col2" class="data row2 col2">5341</td>
+<td id="T_2c41b_row2_col3" class="data row2 col3">38.4%</td>
+<td id="T_2c41b_row2_col4" class="data row2 col4">0.768</td>
+</tr>
+<tr class="even">
+<th id="T_2c41b_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">3</th>
+<td id="T_2c41b_row3_col0" class="data row3 col0">NBA G League</td>
+<td id="T_2c41b_row3_col1" class="data row3 col1">Paint Non-Rim</td>
+<td id="T_2c41b_row3_col2" class="data row3 col2">21218</td>
+<td id="T_2c41b_row3_col3" class="data row3 col3">43.5%</td>
+<td id="T_2c41b_row3_col4" class="data row3 col4">0.871</td>
+</tr>
+<tr class="odd">
+<th id="T_2c41b_level0_row4" class="row_heading level0 row4" data-quarto-table-cell-role="th">4</th>
+<td id="T_2c41b_row4_col0" class="data row4 col0">NBA G League</td>
+<td id="T_2c41b_row4_col1" class="data row4 col1">Rim</td>
+<td id="T_2c41b_row4_col2" class="data row4 col2">28768</td>
+<td id="T_2c41b_row4_col3" class="data row4 col3">64.4%</td>
+<td id="T_2c41b_row4_col4" class="data row4 col4">1.288</td>
+</tr>
+<tr class="even">
+<th id="T_2c41b_level0_row5" class="row_heading level0 row5" data-quarto-table-cell-role="th">5</th>
+<td id="T_2c41b_row5_col0" class="data row5 col0">NBA</td>
+<td id="T_2c41b_row5_col1" class="data row5 col1">Above-Break 3</td>
+<td id="T_2c41b_row5_col2" class="data row5 col2">65826</td>
+<td id="T_2c41b_row5_col3" class="data row5 col3">35.0%</td>
+<td id="T_2c41b_row5_col4" class="data row5 col4">1.050</td>
+</tr>
+<tr class="odd">
+<th id="T_2c41b_level0_row6" class="row_heading level0 row6" data-quarto-table-cell-role="th">6</th>
+<td id="T_2c41b_row6_col0" class="data row6 col0">NBA</td>
+<td id="T_2c41b_row6_col1" class="data row6 col1">Corner 3</td>
+<td id="T_2c41b_row6_col2" class="data row6 col2">26628</td>
+<td id="T_2c41b_row6_col3" class="data row6 col3">38.6%</td>
+<td id="T_2c41b_row6_col4" class="data row6 col4">1.157</td>
+</tr>
+<tr class="even">
+<th id="T_2c41b_level0_row7" class="row_heading level0 row7" data-quarto-table-cell-role="th">7</th>
+<td id="T_2c41b_row7_col0" class="data row7 col0">NBA</td>
+<td id="T_2c41b_row7_col1" class="data row7 col1">Midrange</td>
+<td id="T_2c41b_row7_col2" class="data row7 col2">16625</td>
+<td id="T_2c41b_row7_col3" class="data row7 col3">41.3%</td>
+<td id="T_2c41b_row7_col4" class="data row7 col4">0.825</td>
+</tr>
+<tr class="odd">
+<th id="T_2c41b_level0_row8" class="row_heading level0 row8" data-quarto-table-cell-role="th">8</th>
+<td id="T_2c41b_row8_col0" class="data row8 col0">NBA</td>
+<td id="T_2c41b_row8_col1" class="data row8 col1">Paint Non-Rim</td>
+<td id="T_2c41b_row8_col2" class="data row8 col2">49230</td>
+<td id="T_2c41b_row8_col3" class="data row8 col3">44.3%</td>
+<td id="T_2c41b_row8_col4" class="data row8 col4">0.885</td>
+</tr>
+<tr class="even">
+<th id="T_2c41b_level0_row9" class="row_heading level0 row9" data-quarto-table-cell-role="th">9</th>
+<td id="T_2c41b_row9_col0" class="data row9 col0">NBA</td>
+<td id="T_2c41b_row9_col1" class="data row9 col1">Rim</td>
+<td id="T_2c41b_row9_col2" class="data row9 col2">61218</td>
+<td id="T_2c41b_row9_col3" class="data row9 col3">66.3%</td>
+<td id="T_2c41b_row9_col4" class="data row9 col4">1.327</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</section>
+<section id="appendix-a-team-level-defensive-profiles" class="level2">
+<h2 class="anchored" data-anchor-id="appendix-a-team-level-defensive-profiles">Appendix A: Team-Level Defensive Profiles</h2>
+<div id="cell-fig-team-profile" class="cell" data-fig-height="6" data-fig-width="14" data-execution_count="7">
+<details class="code-fold">
+<summary>Show analysis code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">6</span>), constrained_layout<span class="op">=</span><span class="va">True</span>, sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>toplot <span class="op">=</span> combined.copy()</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>toplot[<span class="st">"rim_pct"</span>] <span class="op">=</span> toplot[<span class="st">"opp_rim_rate"</span>] <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>toplot[<span class="st">"three_pct"</span>] <span class="op">=</span> toplot[<span class="st">"opp_three_rate"</span>] <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, league <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="st">"NBA G League"</span>, <span class="st">"NBA"</span>]):</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    frame <span class="op">=</span> toplot[toplot[<span class="st">"league"</span>].eq(league)].copy()</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    sns.scatterplot(</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        data<span class="op">=</span>frame,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        x<span class="op">=</span><span class="st">"rim_pct"</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        y<span class="op">=</span><span class="st">"three_pct"</span>,</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        size<span class="op">=</span><span class="st">"def_rtg"</span>,</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        sizes<span class="op">=</span>(<span class="dv">50</span>, <span class="dv">190</span>),</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        color<span class="op">=</span>palette[league],</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        alpha<span class="op">=</span><span class="fl">0.82</span>,</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        legend<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>        ax<span class="op">=</span>ax,</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    sns.regplot(data<span class="op">=</span>frame, x<span class="op">=</span><span class="st">"rim_pct"</span>, y<span class="op">=</span><span class="st">"three_pct"</span>, scatter<span class="op">=</span><span class="va">False</span>, color<span class="op">=</span><span class="st">"#333333"</span>, line_kws<span class="op">=</span>{<span class="st">"linewidth"</span>: <span class="fl">1.4</span>}, ax<span class="op">=</span>ax)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    label_rows <span class="op">=</span> pd.concat(</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        [</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>            frame.nsmallest(<span class="dv">2</span>, <span class="st">"rim_pct"</span>),</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>            frame.nlargest(<span class="dv">2</span>, <span class="st">"rim_pct"</span>),</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>            frame.nlargest(<span class="dv">2</span>, <span class="st">"three_pct"</span>),</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>        ]</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    ).drop_duplicates(<span class="st">"defense_team"</span>)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _, row <span class="kw">in</span> label_rows.iterrows():</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        ax.text(row[<span class="st">"rim_pct"</span>] <span class="op">+</span> <span class="fl">0.08</span>, row[<span class="st">"three_pct"</span>], row[<span class="st">"defense_team"</span>].split()[<span class="op">-</span><span class="dv">1</span>], fontsize<span class="op">=</span><span class="dv">8</span>, alpha<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    ax.set_title(league)</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"Opponent Rim Attempt Rate (%)"</span>)</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    ax.margins(x<span class="op">=</span><span class="fl">0.12</span>, y<span class="op">=</span><span class="fl">0.14</span>)</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Opponent 3PT Rate (%)"</span>)</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">""</span>)</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-team-profile" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-team-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="rim_protection_tradeoffs_g_league_nba_2024_25_files/figure-html/fig-team-profile-output-1.png" width="1976" height="856" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-team-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Team-level defensive shot profile. Lower rim rate often comes with more perimeter volume.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-tbl-cap="G League defensive profiles" data-execution_count="8">
+<details class="code-fold">
+<summary>Show analysis code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>g_profile.sort_values(<span class="st">"opp_rim_rate"</span>)[</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"defense_team"</span>, <span class="st">"opp_rim_rate"</span>, <span class="st">"opp_three_rate"</span>, <span class="st">"opp_non_rim_two_rate"</span>, <span class="st">"def_rtg"</span>, <span class="st">"win_pct"</span>]</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>].style.<span class="bu">format</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"opp_rim_rate"</span>: <span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"opp_three_rate"</span>: <span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"opp_non_rim_two_rate"</span>: <span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"def_rtg"</span>: <span class="st">"</span><span class="sc">{:.1f}</span><span class="st">"</span>,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"win_pct"</span>: <span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="g-league-table" class="cell-output cell-output-display" data-execution_count="8">
+<style type="text/css">
+</style>
+
+<table id="T_830d6" class="caption-top table table-sm table-striped small">
+<caption>G League defensive profiles</caption>
+<thead>
+<tr class="header">
+<th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th id="T_830d6_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">defense_team</th>
+<th id="T_830d6_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">opp_rim_rate</th>
+<th id="T_830d6_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">opp_three_rate</th>
+<th id="T_830d6_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">opp_non_rim_two_rate</th>
+<th id="T_830d6_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">def_rtg</th>
+<th id="T_830d6_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">win_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th id="T_830d6_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">27</th>
+<td id="T_830d6_row0_col0" class="data row0 col0">Valley Suns</td>
+<td id="T_830d6_row0_col1" class="data row0 col1">20.7%</td>
+<td id="T_830d6_row0_col2" class="data row0 col2">40.3%</td>
+<td id="T_830d6_row0_col3" class="data row0 col3">39.0%</td>
+<td id="T_830d6_row0_col4" class="data row0 col4">113.8</td>
+<td id="T_830d6_row0_col5" class="data row0 col5">58.8%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">6</th>
+<td id="T_830d6_row1_col0" class="data row1 col0">Grand Rapids Gold</td>
+<td id="T_830d6_row1_col1" class="data row1 col1">21.1%</td>
+<td id="T_830d6_row1_col2" class="data row1 col2">40.7%</td>
+<td id="T_830d6_row1_col3" class="data row1 col3">38.3%</td>
+<td id="T_830d6_row1_col4" class="data row1 col4">117.6</td>
+<td id="T_830d6_row1_col5" class="data row1 col5">44.1%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">22</th>
+<td id="T_830d6_row2_col0" class="data row2 col0">Santa Cruz Warriors</td>
+<td id="T_830d6_row2_col1" class="data row2 col1">23.3%</td>
+<td id="T_830d6_row2_col2" class="data row2 col2">41.3%</td>
+<td id="T_830d6_row2_col3" class="data row2 col3">35.5%</td>
+<td id="T_830d6_row2_col4" class="data row2 col4">113.7</td>
+<td id="T_830d6_row2_col5" class="data row2 col5">58.8%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">16</th>
+<td id="T_830d6_row3_col0" class="data row3 col0">Osceola Magic</td>
+<td id="T_830d6_row3_col1" class="data row3 col1">24.7%</td>
+<td id="T_830d6_row3_col2" class="data row3 col2">44.4%</td>
+<td id="T_830d6_row3_col3" class="data row3 col3">30.9%</td>
+<td id="T_830d6_row3_col4" class="data row3 col4">115.6</td>
+<td id="T_830d6_row3_col5" class="data row3 col5">64.7%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row4" class="row_heading level0 row4" data-quarto-table-cell-role="th">20</th>
+<td id="T_830d6_row4_col0" class="data row4 col0">Salt Lake City Stars</td>
+<td id="T_830d6_row4_col1" class="data row4 col1">24.8%</td>
+<td id="T_830d6_row4_col2" class="data row4 col2">42.3%</td>
+<td id="T_830d6_row4_col3" class="data row4 col3">32.9%</td>
+<td id="T_830d6_row4_col4" class="data row4 col4">117.6</td>
+<td id="T_830d6_row4_col5" class="data row4 col5">61.8%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row5" class="row_heading level0 row5" data-quarto-table-cell-role="th">2</th>
+<td id="T_830d6_row5_col0" class="data row5 col0">Capital City Go-Go</td>
+<td id="T_830d6_row5_col1" class="data row5 col1">27.1%</td>
+<td id="T_830d6_row5_col2" class="data row5 col2">38.5%</td>
+<td id="T_830d6_row5_col3" class="data row5 col3">34.4%</td>
+<td id="T_830d6_row5_col4" class="data row5 col4">111.6</td>
+<td id="T_830d6_row5_col5" class="data row5 col5">58.8%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row6" class="row_heading level0 row6" data-quarto-table-cell-role="th">19</th>
+<td id="T_830d6_row6_col0" class="data row6 col0">Rip City Remix</td>
+<td id="T_830d6_row6_col1" class="data row6 col1">27.3%</td>
+<td id="T_830d6_row6_col2" class="data row6 col2">42.9%</td>
+<td id="T_830d6_row6_col3" class="data row6 col3">29.8%</td>
+<td id="T_830d6_row6_col4" class="data row6 col4">114.7</td>
+<td id="T_830d6_row6_col5" class="data row6 col5">41.2%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row7" class="row_heading level0 row7" data-quarto-table-cell-role="th">25</th>
+<td id="T_830d6_row7_col0" class="data row7 col0">Stockton Kings</td>
+<td id="T_830d6_row7_col1" class="data row7 col1">27.7%</td>
+<td id="T_830d6_row7_col2" class="data row7 col2">40.5%</td>
+<td id="T_830d6_row7_col3" class="data row7 col3">31.9%</td>
+<td id="T_830d6_row7_col4" class="data row7 col4">115.2</td>
+<td id="T_830d6_row7_col5" class="data row7 col5">64.7%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row8" class="row_heading level0 row8" data-quarto-table-cell-role="th">12</th>
+<td id="T_830d6_row8_col0" class="data row8 col0">Memphis Hustle</td>
+<td id="T_830d6_row8_col1" class="data row8 col1">27.7%</td>
+<td id="T_830d6_row8_col2" class="data row8 col2">45.2%</td>
+<td id="T_830d6_row8_col3" class="data row8 col3">27.1%</td>
+<td id="T_830d6_row8_col4" class="data row8 col4">118.2</td>
+<td id="T_830d6_row8_col5" class="data row8 col5">44.1%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row9" class="row_heading level0 row9" data-quarto-table-cell-role="th">30</th>
+<td id="T_830d6_row9_col0" class="data row9 col0">Wisconsin Herd</td>
+<td id="T_830d6_row9_col1" class="data row9 col1">28.1%</td>
+<td id="T_830d6_row9_col2" class="data row9 col2">41.5%</td>
+<td id="T_830d6_row9_col3" class="data row9 col3">30.5%</td>
+<td id="T_830d6_row9_col4" class="data row9 col4">113.8</td>
+<td id="T_830d6_row9_col5" class="data row9 col5">55.9%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row10" class="row_heading level0 row10" data-quarto-table-cell-role="th">14</th>
+<td id="T_830d6_row10_col0" class="data row10 col0">Motor City Cruise</td>
+<td id="T_830d6_row10_col1" class="data row10 col1">28.3%</td>
+<td id="T_830d6_row10_col2" class="data row10 col2">40.1%</td>
+<td id="T_830d6_row10_col3" class="data row10 col3">31.7%</td>
+<td id="T_830d6_row10_col4" class="data row10 col4">111.9</td>
+<td id="T_830d6_row10_col5" class="data row10 col5">55.9%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row11" class="row_heading level0 row11" data-quarto-table-cell-role="th">15</th>
+<td id="T_830d6_row11_col0" class="data row11 col0">Oklahoma City Blue</td>
+<td id="T_830d6_row11_col1" class="data row11 col1">28.4%</td>
+<td id="T_830d6_row11_col2" class="data row11 col2">46.3%</td>
+<td id="T_830d6_row11_col3" class="data row11 col3">25.4%</td>
+<td id="T_830d6_row11_col4" class="data row11 col4">109.8</td>
+<td id="T_830d6_row11_col5" class="data row11 col5">52.9%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row12" class="row_heading level0 row12" data-quarto-table-cell-role="th">0</th>
+<td id="T_830d6_row12_col0" class="data row12 col0">Austin Spurs</td>
+<td id="T_830d6_row12_col1" class="data row12 col1">29.4%</td>
+<td id="T_830d6_row12_col2" class="data row12 col2">36.7%</td>
+<td id="T_830d6_row12_col3" class="data row12 col3">34.0%</td>
+<td id="T_830d6_row12_col4" class="data row12 col4">105.3</td>
+<td id="T_830d6_row12_col5" class="data row12 col5">64.7%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row13" class="row_heading level0 row13" data-quarto-table-cell-role="th">23</th>
+<td id="T_830d6_row13_col0" class="data row13 col0">Sioux Falls Skyforce</td>
+<td id="T_830d6_row13_col1" class="data row13 col1">30.6%</td>
+<td id="T_830d6_row13_col2" class="data row13 col2">41.9%</td>
+<td id="T_830d6_row13_col3" class="data row13 col3">27.5%</td>
+<td id="T_830d6_row13_col4" class="data row13 col4">114.2</td>
+<td id="T_830d6_row13_col5" class="data row13 col5">52.9%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row14" class="row_heading level0 row14" data-quarto-table-cell-role="th">7</th>
+<td id="T_830d6_row14_col0" class="data row14 col0">Greensboro Swarm</td>
+<td id="T_830d6_row14_col1" class="data row14 col1">31.0%</td>
+<td id="T_830d6_row14_col2" class="data row14 col2">38.3%</td>
+<td id="T_830d6_row14_col3" class="data row14 col3">30.7%</td>
+<td id="T_830d6_row14_col4" class="data row14 col4">109.0</td>
+<td id="T_830d6_row14_col5" class="data row14 col5">58.8%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row15" class="row_heading level0 row15" data-quarto-table-cell-role="th">13</th>
+<td id="T_830d6_row15_col0" class="data row15 col0">Mexico City Capitanes</td>
+<td id="T_830d6_row15_col1" class="data row15 col1">31.4%</td>
+<td id="T_830d6_row15_col2" class="data row15 col2">43.8%</td>
+<td id="T_830d6_row15_col3" class="data row15 col3">24.8%</td>
+<td id="T_830d6_row15_col4" class="data row15 col4">110.9</td>
+<td id="T_830d6_row15_col5" class="data row15 col5">47.1%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row16" class="row_heading level0 row16" data-quarto-table-cell-role="th">24</th>
+<td id="T_830d6_row16_col0" class="data row16 col0">South Bay Lakers</td>
+<td id="T_830d6_row16_col1" class="data row16 col1">31.6%</td>
+<td id="T_830d6_row16_col2" class="data row16 col2">41.6%</td>
+<td id="T_830d6_row16_col3" class="data row16 col3">26.8%</td>
+<td id="T_830d6_row16_col4" class="data row16 col4">114.0</td>
+<td id="T_830d6_row16_col5" class="data row16 col5">47.1%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row17" class="row_heading level0 row17" data-quarto-table-cell-role="th">8</th>
+<td id="T_830d6_row17_col0" class="data row17 col0">Indiana Mad Ants</td>
+<td id="T_830d6_row17_col1" class="data row17 col1">31.7%</td>
+<td id="T_830d6_row17_col2" class="data row17 col2">40.7%</td>
+<td id="T_830d6_row17_col3" class="data row17 col3">27.6%</td>
+<td id="T_830d6_row17_col4" class="data row17 col4">112.9</td>
+<td id="T_830d6_row17_col5" class="data row17 col5">58.8%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row18" class="row_heading level0 row18" data-quarto-table-cell-role="th">21</th>
+<td id="T_830d6_row18_col0" class="data row18 col0">San Diego Clippers</td>
+<td id="T_830d6_row18_col1" class="data row18 col1">31.8%</td>
+<td id="T_830d6_row18_col2" class="data row18 col2">44.1%</td>
+<td id="T_830d6_row18_col3" class="data row18 col3">24.2%</td>
+<td id="T_830d6_row18_col4" class="data row18 col4">114.3</td>
+<td id="T_830d6_row18_col5" class="data row18 col5">35.3%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row19" class="row_heading level0 row19" data-quarto-table-cell-role="th">4</th>
+<td id="T_830d6_row19_col0" class="data row19 col0">College Park Skyhawks</td>
+<td id="T_830d6_row19_col1" class="data row19 col1">32.3%</td>
+<td id="T_830d6_row19_col2" class="data row19 col2">43.1%</td>
+<td id="T_830d6_row19_col3" class="data row19 col3">24.5%</td>
+<td id="T_830d6_row19_col4" class="data row19 col4">113.0</td>
+<td id="T_830d6_row19_col5" class="data row19 col5">50.0%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row20" class="row_heading level0 row20" data-quarto-table-cell-role="th">11</th>
+<td id="T_830d6_row20_col0" class="data row20 col0">Maine Celtics</td>
+<td id="T_830d6_row20_col1" class="data row20 col1">32.4%</td>
+<td id="T_830d6_row20_col2" class="data row20 col2">40.0%</td>
+<td id="T_830d6_row20_col3" class="data row20 col3">27.6%</td>
+<td id="T_830d6_row20_col4" class="data row20 col4">109.9</td>
+<td id="T_830d6_row20_col5" class="data row20 col5">61.8%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row21" class="row_heading level0 row21" data-quarto-table-cell-role="th">9</th>
+<td id="T_830d6_row21_col0" class="data row21 col0">Iowa Wolves</td>
+<td id="T_830d6_row21_col1" class="data row21 col1">33.8%</td>
+<td id="T_830d6_row21_col2" class="data row21 col2">44.4%</td>
+<td id="T_830d6_row21_col3" class="data row21 col3">21.8%</td>
+<td id="T_830d6_row21_col4" class="data row21 col4">121.0</td>
+<td id="T_830d6_row21_col5" class="data row21 col5">20.6%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row22" class="row_heading level0 row22" data-quarto-table-cell-role="th">3</th>
+<td id="T_830d6_row22_col0" class="data row22 col0">Cleveland Charge</td>
+<td id="T_830d6_row22_col1" class="data row22 col1">34.0%</td>
+<td id="T_830d6_row22_col2" class="data row22 col2">43.8%</td>
+<td id="T_830d6_row22_col3" class="data row22 col3">22.2%</td>
+<td id="T_830d6_row22_col4" class="data row22 col4">114.3</td>
+<td id="T_830d6_row22_col5" class="data row22 col5">47.1%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row23" class="row_heading level0 row23" data-quarto-table-cell-role="th">28</th>
+<td id="T_830d6_row23_col0" class="data row23 col0">Westchester Knicks</td>
+<td id="T_830d6_row23_col1" class="data row23 col1">34.5%</td>
+<td id="T_830d6_row23_col2" class="data row23 col2">40.0%</td>
+<td id="T_830d6_row23_col3" class="data row23 col3">25.5%</td>
+<td id="T_830d6_row23_col4" class="data row23 col4">112.6</td>
+<td id="T_830d6_row23_col5" class="data row23 col5">64.7%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row24" class="row_heading level0 row24" data-quarto-table-cell-role="th">17</th>
+<td id="T_830d6_row24_col0" class="data row24 col0">Raptors 905</td>
+<td id="T_830d6_row24_col1" class="data row24 col1">34.7%</td>
+<td id="T_830d6_row24_col2" class="data row24 col2">40.6%</td>
+<td id="T_830d6_row24_col3" class="data row24 col3">24.7%</td>
+<td id="T_830d6_row24_col4" class="data row24 col4">115.6</td>
+<td id="T_830d6_row24_col5" class="data row24 col5">38.2%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row25" class="row_heading level0 row25" data-quarto-table-cell-role="th">26</th>
+<td id="T_830d6_row25_col0" class="data row25 col0">Texas Legends</td>
+<td id="T_830d6_row25_col1" class="data row25 col1">34.9%</td>
+<td id="T_830d6_row25_col2" class="data row25 col2">40.2%</td>
+<td id="T_830d6_row25_col3" class="data row25 col3">24.9%</td>
+<td id="T_830d6_row25_col4" class="data row25 col4">114.8</td>
+<td id="T_830d6_row25_col5" class="data row25 col5">23.5%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row26" class="row_heading level0 row26" data-quarto-table-cell-role="th">1</th>
+<td id="T_830d6_row26_col0" class="data row26 col0">Birmingham Squadron</td>
+<td id="T_830d6_row26_col1" class="data row26 col1">35.3%</td>
+<td id="T_830d6_row26_col2" class="data row26 col2">42.0%</td>
+<td id="T_830d6_row26_col3" class="data row26 col3">22.7%</td>
+<td id="T_830d6_row26_col4" class="data row26 col4">115.3</td>
+<td id="T_830d6_row26_col5" class="data row26 col5">35.3%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row27" class="row_heading level0 row27" data-quarto-table-cell-role="th">18</th>
+<td id="T_830d6_row27_col0" class="data row27 col0">Rio Grande Valley Vipers</td>
+<td id="T_830d6_row27_col1" class="data row27 col1">35.8%</td>
+<td id="T_830d6_row27_col2" class="data row27 col2">44.0%</td>
+<td id="T_830d6_row27_col3" class="data row27 col3">20.2%</td>
+<td id="T_830d6_row27_col4" class="data row27 col4">112.6</td>
+<td id="T_830d6_row27_col5" class="data row27 col5">58.8%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row28" class="row_heading level0 row28" data-quarto-table-cell-role="th">10</th>
+<td id="T_830d6_row28_col0" class="data row28 col0">Long Island Nets</td>
+<td id="T_830d6_row28_col1" class="data row28 col1">36.0%</td>
+<td id="T_830d6_row28_col2" class="data row28 col2">37.4%</td>
+<td id="T_830d6_row28_col3" class="data row28 col3">26.6%</td>
+<td id="T_830d6_row28_col4" class="data row28 col4">113.6</td>
+<td id="T_830d6_row28_col5" class="data row28 col5">50.0%</td>
+</tr>
+<tr class="even">
+<th id="T_830d6_level0_row29" class="row_heading level0 row29" data-quarto-table-cell-role="th">5</th>
+<td id="T_830d6_row29_col0" class="data row29 col0">Delaware Blue Coats</td>
+<td id="T_830d6_row29_col1" class="data row29 col1">37.1%</td>
+<td id="T_830d6_row29_col2" class="data row29 col2">40.5%</td>
+<td id="T_830d6_row29_col3" class="data row29 col3">22.4%</td>
+<td id="T_830d6_row29_col4" class="data row29 col4">116.3</td>
+<td id="T_830d6_row29_col5" class="data row29 col5">41.2%</td>
+</tr>
+<tr class="odd">
+<th id="T_830d6_level0_row30" class="row_heading level0 row30" data-quarto-table-cell-role="th">29</th>
+<td id="T_830d6_row30_col0" class="data row30 col0">Windy City Bulls</td>
+<td id="T_830d6_row30_col1" class="data row30 col1">37.8%</td>
+<td id="T_830d6_row30_col2" class="data row30 col2">36.9%</td>
+<td id="T_830d6_row30_col3" class="data row30 col3">25.3%</td>
+<td id="T_830d6_row30_col4" class="data row30 col4">112.8</td>
+<td id="T_830d6_row30_col5" class="data row30 col5">32.4%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell" data-tbl-cap="NBA defensive profiles" data-execution_count="9">
+<details class="code-fold">
+<summary>Show analysis code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>nba_profile.sort_values(<span class="st">"opp_rim_rate"</span>)[</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"defense_team"</span>, <span class="st">"opp_rim_rate"</span>, <span class="st">"opp_three_rate"</span>, <span class="st">"opp_non_rim_two_rate"</span>, <span class="st">"def_rtg"</span>, <span class="st">"win_pct"</span>]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>].style.<span class="bu">format</span>(</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">"opp_rim_rate"</span>: <span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        <span class="st">"opp_three_rate"</span>: <span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">"opp_non_rim_two_rate"</span>: <span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">"def_rtg"</span>: <span class="st">"</span><span class="sc">{:.1f}</span><span class="st">"</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">"win_pct"</span>: <span class="st">"</span><span class="sc">{:.1%}</span><span class="st">"</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="nba-table" class="cell-output cell-output-display" data-execution_count="9">
+<style type="text/css">
+</style>
+
+<table id="T_ae8dc" class="caption-top table table-sm table-striped small">
+<caption>NBA defensive profiles</caption>
+<thead>
+<tr class="header">
+<th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th id="T_ae8dc_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">defense_team</th>
+<th id="T_ae8dc_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">opp_rim_rate</th>
+<th id="T_ae8dc_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">opp_three_rate</th>
+<th id="T_ae8dc_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">opp_non_rim_two_rate</th>
+<th id="T_ae8dc_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">def_rtg</th>
+<th id="T_ae8dc_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">win_pct</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th id="T_ae8dc_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">7</th>
+<td id="T_ae8dc_row0_col0" class="data row0 col0">Golden State Warriors</td>
+<td id="T_ae8dc_row0_col1" class="data row0 col1">21.3%</td>
+<td id="T_ae8dc_row0_col2" class="data row0 col2">41.8%</td>
+<td id="T_ae8dc_row0_col3" class="data row0 col3">36.9%</td>
+<td id="T_ae8dc_row0_col4" class="data row0 col4">111.0</td>
+<td id="T_ae8dc_row0_col5" class="data row0 col5">58.5%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">21</th>
+<td id="T_ae8dc_row1_col0" class="data row1 col0">Sacramento Kings</td>
+<td id="T_ae8dc_row1_col1" class="data row1 col1">22.6%</td>
+<td id="T_ae8dc_row1_col2" class="data row1 col2">43.5%</td>
+<td id="T_ae8dc_row1_col3" class="data row1 col3">33.9%</td>
+<td id="T_ae8dc_row1_col4" class="data row1 col4">115.3</td>
+<td id="T_ae8dc_row1_col5" class="data row1 col5">48.8%</td>
+</tr>
+<tr class="odd">
+<th id="T_ae8dc_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">25</th>
+<td id="T_ae8dc_row2_col0" class="data row2 col0">Utah Jazz</td>
+<td id="T_ae8dc_row2_col1" class="data row2 col1">24.1%</td>
+<td id="T_ae8dc_row2_col2" class="data row2 col2">44.6%</td>
+<td id="T_ae8dc_row2_col3" class="data row2 col3">31.2%</td>
+<td id="T_ae8dc_row2_col4" class="data row2 col4">119.4</td>
+<td id="T_ae8dc_row2_col5" class="data row2 col5">20.7%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">23</th>
+<td id="T_ae8dc_row3_col0" class="data row3 col0">Oklahoma City Thunder</td>
+<td id="T_ae8dc_row3_col1" class="data row3 col1">24.9%</td>
+<td id="T_ae8dc_row3_col2" class="data row3 col2">45.2%</td>
+<td id="T_ae8dc_row3_col3" class="data row3 col3">29.9%</td>
+<td id="T_ae8dc_row3_col4" class="data row3 col4">106.6</td>
+<td id="T_ae8dc_row3_col5" class="data row3 col5">82.9%</td>
+</tr>
+<tr class="odd">
+<th id="T_ae8dc_level0_row4" class="row_heading level0 row4" data-quarto-table-cell-role="th">28</th>
+<td id="T_ae8dc_row4_col0" class="data row4 col0">Detroit Pistons</td>
+<td id="T_ae8dc_row4_col1" class="data row4 col1">25.4%</td>
+<td id="T_ae8dc_row4_col2" class="data row4 col2">42.4%</td>
+<td id="T_ae8dc_row4_col3" class="data row4 col3">32.3%</td>
+<td id="T_ae8dc_row4_col4" class="data row4 col4">112.5</td>
+<td id="T_ae8dc_row4_col5" class="data row4 col5">53.7%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row5" class="row_heading level0 row5" data-quarto-table-cell-role="th">19</th>
+<td id="T_ae8dc_row5_col0" class="data row5 col0">Phoenix Suns</td>
+<td id="T_ae8dc_row5_col1" class="data row5 col1">25.4%</td>
+<td id="T_ae8dc_row5_col2" class="data row5 col2">42.6%</td>
+<td id="T_ae8dc_row5_col3" class="data row5 col3">32.0%</td>
+<td id="T_ae8dc_row5_col4" class="data row5 col4">117.7</td>
+<td id="T_ae8dc_row5_col5" class="data row5 col5">43.9%</td>
+</tr>
+<tr class="odd">
+<th id="T_ae8dc_level0_row6" class="row_heading level0 row6" data-quarto-table-cell-role="th">1</th>
+<td id="T_ae8dc_row6_col0" class="data row6 col0">Boston Celtics</td>
+<td id="T_ae8dc_row6_col1" class="data row6 col1">25.8%</td>
+<td id="T_ae8dc_row6_col2" class="data row6 col2">41.5%</td>
+<td id="T_ae8dc_row6_col3" class="data row6 col3">32.7%</td>
+<td id="T_ae8dc_row6_col4" class="data row6 col4">110.1</td>
+<td id="T_ae8dc_row6_col5" class="data row6 col5">74.4%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row7" class="row_heading level0 row7" data-quarto-table-cell-role="th">12</th>
+<td id="T_ae8dc_row7_col0" class="data row7 col0">Milwaukee Bucks</td>
+<td id="T_ae8dc_row7_col1" class="data row7 col1">26.2%</td>
+<td id="T_ae8dc_row7_col2" class="data row7 col2">43.2%</td>
+<td id="T_ae8dc_row7_col3" class="data row7 col3">30.5%</td>
+<td id="T_ae8dc_row7_col4" class="data row7 col4">112.7</td>
+<td id="T_ae8dc_row7_col5" class="data row7 col5">58.5%</td>
+</tr>
+<tr class="odd">
+<th id="T_ae8dc_level0_row8" class="row_heading level0 row8" data-quarto-table-cell-role="th">9</th>
+<td id="T_ae8dc_row8_col0" class="data row8 col0">LA Clippers</td>
+<td id="T_ae8dc_row8_col1" class="data row8 col1">26.5%</td>
+<td id="T_ae8dc_row8_col2" class="data row8 col2">43.2%</td>
+<td id="T_ae8dc_row8_col3" class="data row8 col3">30.3%</td>
+<td id="T_ae8dc_row8_col4" class="data row8 col4">109.4</td>
+<td id="T_ae8dc_row8_col5" class="data row8 col5">61.0%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row9" class="row_heading level0 row9" data-quarto-table-cell-role="th">11</th>
+<td id="T_ae8dc_row9_col0" class="data row9 col0">Miami Heat</td>
+<td id="T_ae8dc_row9_col1" class="data row9 col1">26.8%</td>
+<td id="T_ae8dc_row9_col2" class="data row9 col2">42.8%</td>
+<td id="T_ae8dc_row9_col3" class="data row9 col3">30.4%</td>
+<td id="T_ae8dc_row9_col4" class="data row9 col4">112.0</td>
+<td id="T_ae8dc_row9_col5" class="data row9 col5">45.1%</td>
+</tr>
+<tr class="odd">
+<th id="T_ae8dc_level0_row10" class="row_heading level0 row10" data-quarto-table-cell-role="th">26</th>
+<td id="T_ae8dc_row10_col0" class="data row10 col0">Memphis Grizzlies</td>
+<td id="T_ae8dc_row10_col1" class="data row10 col1">27.0%</td>
+<td id="T_ae8dc_row10_col2" class="data row10 col2">42.9%</td>
+<td id="T_ae8dc_row10_col3" class="data row10 col3">30.1%</td>
+<td id="T_ae8dc_row10_col4" class="data row10 col4">112.6</td>
+<td id="T_ae8dc_row10_col5" class="data row10 col5">58.5%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row11" class="row_heading level0 row11" data-quarto-table-cell-role="th">6</th>
+<td id="T_ae8dc_row11_col0" class="data row11 col0">Denver Nuggets</td>
+<td id="T_ae8dc_row11_col1" class="data row11 col1">27.1%</td>
+<td id="T_ae8dc_row11_col2" class="data row11 col2">41.6%</td>
+<td id="T_ae8dc_row11_col3" class="data row11 col3">31.3%</td>
+<td id="T_ae8dc_row11_col4" class="data row11 col4">115.1</td>
+<td id="T_ae8dc_row11_col5" class="data row11 col5">61.0%</td>
+</tr>
+<tr class="odd">
+<th id="T_ae8dc_level0_row12" class="row_heading level0 row12" data-quarto-table-cell-role="th">27</th>
+<td id="T_ae8dc_row12_col0" class="data row12 col0">Washington Wizards</td>
+<td id="T_ae8dc_row12_col1" class="data row12 col1">27.3%</td>
+<td id="T_ae8dc_row12_col2" class="data row12 col2">42.2%</td>
+<td id="T_ae8dc_row12_col3" class="data row12 col3">30.5%</td>
+<td id="T_ae8dc_row12_col4" class="data row12 col4">118.0</td>
+<td id="T_ae8dc_row12_col5" class="data row12 col5">22.0%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row13" class="row_heading level0 row13" data-quarto-table-cell-role="th">10</th>
+<td id="T_ae8dc_row13_col0" class="data row13 col0">Los Angeles Lakers</td>
+<td id="T_ae8dc_row13_col1" class="data row13 col1">27.5%</td>
+<td id="T_ae8dc_row13_col2" class="data row13 col2">42.7%</td>
+<td id="T_ae8dc_row13_col3" class="data row13 col3">29.8%</td>
+<td id="T_ae8dc_row13_col4" class="data row13 col4">113.8</td>
+<td id="T_ae8dc_row13_col5" class="data row13 col5">61.0%</td>
+</tr>
+<tr class="odd">
+<th id="T_ae8dc_level0_row14" class="row_heading level0 row14" data-quarto-table-cell-role="th">2</th>
+<td id="T_ae8dc_row14_col0" class="data row14 col0">Cleveland Cavaliers</td>
+<td id="T_ae8dc_row14_col1" class="data row14 col1">27.6%</td>
+<td id="T_ae8dc_row14_col2" class="data row14 col2">41.3%</td>
+<td id="T_ae8dc_row14_col3" class="data row14 col3">31.2%</td>
+<td id="T_ae8dc_row14_col4" class="data row14 col4">111.8</td>
+<td id="T_ae8dc_row14_col5" class="data row14 col5">78.0%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row15" class="row_heading level0 row15" data-quarto-table-cell-role="th">13</th>
+<td id="T_ae8dc_row15_col0" class="data row15 col0">Minnesota Timberwolves</td>
+<td id="T_ae8dc_row15_col1" class="data row15 col1">28.0%</td>
+<td id="T_ae8dc_row15_col2" class="data row15 col2">40.9%</td>
+<td id="T_ae8dc_row15_col3" class="data row15 col3">31.1%</td>
+<td id="T_ae8dc_row15_col4" class="data row15 col4">110.8</td>
+<td id="T_ae8dc_row15_col5" class="data row15 col5">59.8%</td>
+</tr>
+<tr class="odd">
+<th id="T_ae8dc_level0_row16" class="row_heading level0 row16" data-quarto-table-cell-role="th">8</th>
+<td id="T_ae8dc_row16_col0" class="data row16 col0">Houston Rockets</td>
+<td id="T_ae8dc_row16_col1" class="data row16 col1">28.3%</td>
+<td id="T_ae8dc_row16_col2" class="data row16 col2">39.1%</td>
+<td id="T_ae8dc_row16_col3" class="data row16 col3">32.6%</td>
+<td id="T_ae8dc_row16_col4" class="data row16 col4">110.3</td>
+<td id="T_ae8dc_row16_col5" class="data row16 col5">63.4%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row17" class="row_heading level0 row17" data-quarto-table-cell-role="th">16</th>
+<td id="T_ae8dc_row17_col0" class="data row17 col0">Orlando Magic</td>
+<td id="T_ae8dc_row17_col1" class="data row17 col1">28.4%</td>
+<td id="T_ae8dc_row17_col2" class="data row17 col2">38.5%</td>
+<td id="T_ae8dc_row17_col3" class="data row17 col3">33.1%</td>
+<td id="T_ae8dc_row17_col4" class="data row17 col4">109.1</td>
+<td id="T_ae8dc_row17_col5" class="data row17 col5">50.0%</td>
+</tr>
+<tr class="odd">
+<th id="T_ae8dc_level0_row18" class="row_heading level0 row18" data-quarto-table-cell-role="th">29</th>
+<td id="T_ae8dc_row18_col0" class="data row18 col0">Charlotte Hornets</td>
+<td id="T_ae8dc_row18_col1" class="data row18 col1">28.8%</td>
+<td id="T_ae8dc_row18_col2" class="data row18 col2">44.9%</td>
+<td id="T_ae8dc_row18_col3" class="data row18 col3">26.3%</td>
+<td id="T_ae8dc_row18_col4" class="data row18 col4">115.7</td>
+<td id="T_ae8dc_row18_col5" class="data row18 col5">23.2%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row19" class="row_heading level0 row19" data-quarto-table-cell-role="th">20</th>
+<td id="T_ae8dc_row19_col0" class="data row19 col0">Portland Trail Blazers</td>
+<td id="T_ae8dc_row19_col1" class="data row19 col1">29.4%</td>
+<td id="T_ae8dc_row19_col2" class="data row19 col2">39.8%</td>
+<td id="T_ae8dc_row19_col3" class="data row19 col3">30.8%</td>
+<td id="T_ae8dc_row19_col4" class="data row19 col4">113.7</td>
+<td id="T_ae8dc_row19_col5" class="data row19 col5">43.9%</td>
+</tr>
+<tr class="odd">
+<th id="T_ae8dc_level0_row20" class="row_heading level0 row20" data-quarto-table-cell-role="th">0</th>
+<td id="T_ae8dc_row20_col0" class="data row20 col0">Atlanta Hawks</td>
+<td id="T_ae8dc_row20_col1" class="data row20 col1">29.7%</td>
+<td id="T_ae8dc_row20_col2" class="data row20 col2">41.9%</td>
+<td id="T_ae8dc_row20_col3" class="data row20 col3">28.5%</td>
+<td id="T_ae8dc_row20_col4" class="data row20 col4">114.8</td>
+<td id="T_ae8dc_row20_col5" class="data row20 col5">48.8%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row21" class="row_heading level0 row21" data-quarto-table-cell-role="th">17</th>
+<td id="T_ae8dc_row21_col0" class="data row21 col0">Indiana Pacers</td>
+<td id="T_ae8dc_row21_col1" class="data row21 col1">30.1%</td>
+<td id="T_ae8dc_row21_col2" class="data row21 col2">40.4%</td>
+<td id="T_ae8dc_row21_col3" class="data row21 col3">29.5%</td>
+<td id="T_ae8dc_row21_col4" class="data row21 col4">113.3</td>
+<td id="T_ae8dc_row21_col5" class="data row21 col5">61.0%</td>
+</tr>
+<tr class="odd">
+<th id="T_ae8dc_level0_row22" class="row_heading level0 row22" data-quarto-table-cell-role="th">5</th>
+<td id="T_ae8dc_row22_col0" class="data row22 col0">Dallas Mavericks</td>
+<td id="T_ae8dc_row22_col1" class="data row22 col1">30.3%</td>
+<td id="T_ae8dc_row22_col2" class="data row22 col2">38.6%</td>
+<td id="T_ae8dc_row22_col3" class="data row22 col3">31.0%</td>
+<td id="T_ae8dc_row22_col4" class="data row22 col4">115.0</td>
+<td id="T_ae8dc_row22_col5" class="data row22 col5">47.6%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row23" class="row_heading level0 row23" data-quarto-table-cell-role="th">4</th>
+<td id="T_ae8dc_row23_col0" class="data row23 col0">Chicago Bulls</td>
+<td id="T_ae8dc_row23_col1" class="data row23 col1">30.5%</td>
+<td id="T_ae8dc_row23_col2" class="data row23 col2">41.7%</td>
+<td id="T_ae8dc_row23_col3" class="data row23 col3">27.8%</td>
+<td id="T_ae8dc_row23_col4" class="data row23 col4">114.8</td>
+<td id="T_ae8dc_row23_col5" class="data row23 col5">47.6%</td>
+</tr>
+<tr class="odd">
+<th id="T_ae8dc_level0_row24" class="row_heading level0 row24" data-quarto-table-cell-role="th">24</th>
+<td id="T_ae8dc_row24_col0" class="data row24 col0">Toronto Raptors</td>
+<td id="T_ae8dc_row24_col1" class="data row24 col1">30.6%</td>
+<td id="T_ae8dc_row24_col2" class="data row24 col2">42.7%</td>
+<td id="T_ae8dc_row24_col3" class="data row24 col3">26.7%</td>
+<td id="T_ae8dc_row24_col4" class="data row24 col4">113.6</td>
+<td id="T_ae8dc_row24_col5" class="data row24 col5">36.6%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row25" class="row_heading level0 row25" data-quarto-table-cell-role="th">22</th>
+<td id="T_ae8dc_row25_col0" class="data row25 col0">San Antonio Spurs</td>
+<td id="T_ae8dc_row25_col1" class="data row25 col1">30.8%</td>
+<td id="T_ae8dc_row25_col2" class="data row25 col2">42.5%</td>
+<td id="T_ae8dc_row25_col3" class="data row25 col3">26.7%</td>
+<td id="T_ae8dc_row25_col4" class="data row25 col4">116.3</td>
+<td id="T_ae8dc_row25_col5" class="data row25 col5">41.5%</td>
+</tr>
+<tr class="odd">
+<th id="T_ae8dc_level0_row26" class="row_heading level0 row26" data-quarto-table-cell-role="th">15</th>
+<td id="T_ae8dc_row26_col0" class="data row26 col0">New York Knicks</td>
+<td id="T_ae8dc_row26_col1" class="data row26 col1">31.1%</td>
+<td id="T_ae8dc_row26_col2" class="data row26 col2">40.7%</td>
+<td id="T_ae8dc_row26_col3" class="data row26 col3">28.3%</td>
+<td id="T_ae8dc_row26_col4" class="data row26 col4">113.3</td>
+<td id="T_ae8dc_row26_col5" class="data row26 col5">62.2%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row27" class="row_heading level0 row27" data-quarto-table-cell-role="th">3</th>
+<td id="T_ae8dc_row27_col0" class="data row27 col0">New Orleans Pelicans</td>
+<td id="T_ae8dc_row27_col1" class="data row27 col1">31.2%</td>
+<td id="T_ae8dc_row27_col2" class="data row27 col2">44.3%</td>
+<td id="T_ae8dc_row27_col3" class="data row27 col3">24.5%</td>
+<td id="T_ae8dc_row27_col4" class="data row27 col4">119.1</td>
+<td id="T_ae8dc_row27_col5" class="data row27 col5">25.6%</td>
+</tr>
+<tr class="odd">
+<th id="T_ae8dc_level0_row28" class="row_heading level0 row28" data-quarto-table-cell-role="th">14</th>
+<td id="T_ae8dc_row28_col0" class="data row28 col0">Brooklyn Nets</td>
+<td id="T_ae8dc_row28_col1" class="data row28 col1">31.3%</td>
+<td id="T_ae8dc_row28_col2" class="data row28 col2">42.4%</td>
+<td id="T_ae8dc_row28_col3" class="data row28 col3">26.3%</td>
+<td id="T_ae8dc_row28_col4" class="data row28 col4">115.4</td>
+<td id="T_ae8dc_row28_col5" class="data row28 col5">31.7%</td>
+</tr>
+<tr class="even">
+<th id="T_ae8dc_level0_row29" class="row_heading level0 row29" data-quarto-table-cell-role="th">18</th>
+<td id="T_ae8dc_row29_col0" class="data row29 col0">Philadelphia 76ers</td>
+<td id="T_ae8dc_row29_col1" class="data row29 col1">32.6%</td>
+<td id="T_ae8dc_row29_col2" class="data row29 col2">43.3%</td>
+<td id="T_ae8dc_row29_col3" class="data row29 col3">24.0%</td>
+<td id="T_ae8dc_row29_col4" class="data row29 col4">117.3</td>
+<td id="T_ae8dc_row29_col5" class="data row29 col5">29.3%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="methodology-and-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="methodology-and-limitations">Methodology and Limitations</h2>
+<p>The G League side uses public <code>playbyplayv3</code> shot events from <code>stats.gleague.nba.com</code>, with shots classified from coordinates and shot value into Rim, Paint Non-Rim, Midrange, Corner 3, and Above-Break 3.</p>
+<p>Both leagues use coordinate-bounded zones: rim, paint non-rim, midrange, corner 3, and above-break 3.</p>
+<p>For the NBA side, the existing shot files did not retain offensive team ID. I reconstructed opponent shot profiles by joining each shot to the NBA static schedule and inferring the shooter’s team from the season-level player-team table. This matched 219,527 of 219,527 NBA shot attempts, or 100.0%. The unmatched attempts are mostly players whose season-level team label does not match that specific game’s teams, usually because of trades, hardship/two-way movement, or multi-team season rows.</p>
+</section>
+<section id="appendix-b-strategic-interpretation" class="level2">
+<h2 class="anchored" data-anchor-id="appendix-b-strategic-interpretation">Appendix B: Strategic Interpretation</h2>
+<p>The most defensible claim is not “rim protection is always good.” It is: rim protection creates value when the replacement shot mix is less efficient than the rim attempts removed. In the 2024-25 public-data samples, that condition appears to hold in both leagues, with the G League side supported by cleaner shot-zone data and the NBA side acting as a directional comparison.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

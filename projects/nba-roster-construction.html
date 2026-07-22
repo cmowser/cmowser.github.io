@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NBA Roster Construction &amp; Player Archetypes | Christian Mowser</title>
+    <link rel="stylesheet" href="../assets/styles.css" />
+  </head>
+  <body>
+    <header class="project-hero">
+      <div class="inner">
+        <a class="back-link" href="../index.html">← Back to portfolio</a>
+        <p class="project-meta">Roster modeling · NBA · 2024-25</p>
+        <h1>NBA Offensive Roster Construction &amp; Player Archetypes</h1>
+        <p class="lede">A functional-role model that connects player shot profiles and offensive responsibilities to team identity, roster composition, and style-specific personnel recommendations.</p>
+      </div>
+    </header>
+
+    <main class="case-study">
+      <h2>Project question</h2>
+      <p>Traditional positions do not fully describe how a player functions within an offense. This project asks whether a roster can be understood more clearly through the jobs players perform: creating advantages, spacing the floor, finishing at the rim, connecting actions, or generating perimeter shots. It also tests whether different offensive systems benefit from different combinations of those roles.</p>
+
+      <h2>Executive summary</h2>
+      <p>The model classifies 2024-25 NBA players into five offensive archetypes and separately groups all 30 teams into five offensive styles. Player minutes are then aggregated into each team’s archetype mix, allowing the analysis to compare a roster with the typical construction of its style cluster. A cluster-specific ridge model estimates how archetype minute share relates to offensive outcomes and powers an add/reduce recommendation for every team.</p>
+      <p>In terms of player roles, the model valued the <strong>Low-Usage Spacer</strong> most. Relative to the Mixed Role Wing baseline, its minute share had a positive offensive-rating coefficient in all five team-style clusters, and the recommendation engine selected it as the role to add for 28 of 30 teams. The model valued the <strong>Perimeter Shot Creator</strong> least: its coefficient was negative in all five clusters, and it was the recommended role to reduce for 18 teams, more than any other archetype. Slashing Creator was the next most common reduction at nine teams, although its estimated value was positive in four of the five styles. These results describe the balance of role minutes associated with each offensive context, not the overall talent or individual value of players assigned to those roles.</p>
+
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/roster_construction_archetypes.png" alt="NBA team offensive style clusters and average roster archetype composition" />
+        <figcaption>Team identities in PCA space and the average player-archetype minute mix used by each offensive style.</figcaption>
+      </figure>
+
+      <h2>How the model works</h2>
+      <div class="capability-grid">
+        <article><h3>Player roles</h3><p>Per-100 production, usage, playmaking, efficiency, and nine-zone shot-profile features are standardized, projected into PCA space, and clustered into five offensive archetypes.</p></article>
+        <article><h3>Team identities</h3><p>Team-level offensive indicators are modeled separately with PCA and k-means. Each team’s player minutes are then summarized as an archetype-share profile.</p></article>
+        <article><h3>Fit and recommendations</h3><p>FitScore compares a team’s mix with its cluster template. Ridge coefficients estimated within each style inform which role share the model would add or reduce.</p></article>
+      </div>
+
+      <h2>Player archetypes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Archetype</th><th>Players</th><th>Functional profile</th></tr></thead>
+          <tbody>
+            <tr><td>Slashing Creator</td><td>48</td><td>Downhill initiators with elevated usage, playmaking, rim pressure, and free-throw creation.</td></tr>
+            <tr><td>Low-Usage Spacer</td><td>116</td><td>Off-ball shooters who provide three-point gravity without requiring a large creation burden.</td></tr>
+            <tr><td>Rim Finisher / Roll Man</td><td>59</td><td>Interior finishers with rim-centric shot profiles and limited perimeter volume.</td></tr>
+            <tr><td>Mixed Role Wing</td><td>117</td><td>Connector wings with broad, less specialized offensive profiles.</td></tr>
+            <tr><td>Perimeter Shot Creator</td><td>75</td><td>Higher-usage shot creators whose value depends more heavily on team context.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Representative players by role</h2>
+      <p>The closest fit is the player with the smallest Euclidean distance to the archetype centroid across the five principal components used for clustering. It identifies the most statistically typical example of the role, not necessarily its best player.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Archetype</th><th>Closest fit</th><th>Other notable examples</th></tr></thead>
+          <tbody>
+            <tr><td>Slashing Creator</td><td>Jalen Williams, OKC</td><td>De'Aaron Fox, Jaylen Brown, Scottie Barnes</td></tr>
+            <tr><td>Low-Usage Spacer</td><td>Corey Kispert, WAS</td><td>Nickeil Alexander-Walker, Al Horford, Kevin Huerter</td></tr>
+            <tr><td>Rim Finisher / Roll Man</td><td>Goga Bitadze, ORL</td><td>Zach Edey, Onyeka Okongwu, Charles Bassey</td></tr>
+            <tr><td>Mixed Role Wing</td><td>Jamal Cain, NOP</td><td>Bilal Coulibaly, Jaylon Tyson, David Roddy</td></tr>
+            <tr><td>Perimeter Shot Creator</td><td>Malik Monk, SAC</td><td>Jalen Green, Anfernee Simons, Austin Reaves</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>From classification to roster decisions</h2>
+      <p>The second stage moves beyond labels. It counts how teams allocate minutes across the five roles, estimates style-specific offensive-rating relationships, and turns those estimates into directional roster-mix recommendations. This creates a common language for questions such as whether a team needs more low-usage shooting, more downhill creation, or a different balance between perimeter creation and interior finishing.</p>
+
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/roster_construction_framework.png" alt="Player archetype counts, team roster recommendations, and style-specific offensive value estimates" />
+        <figcaption>Model outputs: player classifications, recommended roster-share shifts, and ridge coefficients for each role within each team style.</figcaption>
+      </figure>
+
+      <h2>How to interpret the outputs</h2>
+      <ul class="feature-list">
+        <li><strong>Archetype</strong> describes offensive function, not position or overall player quality.</li>
+        <li><strong>Team style</strong> describes statistical similarity in how offenses operate.</li>
+        <li><strong>FitScore</strong> measures conformity to a style-cluster template; productive teams can be intentional outliers.</li>
+        <li><strong>Ridge coefficients</strong> are contextual associations within a cluster, not causal estimates of adding a specific player.</li>
+        <li><strong>Add/reduce recommendations</strong> indicate a directional shift in minute share, not a transaction prescription.</li>
+        <li><strong>Player comparisons</strong> should still account for defense, lineup role, availability, contract, and development context.</li>
+      </ul>
+
+      <h2>Data and implementation</h2>
+      <p>The analysis uses public 2024-25 NBA player and team data stored in a reproducible DuckDB warehouse. Player features combine per-100 possession statistics, advanced usage and efficiency measures, and a hybrid nine-zone shot model. Players needed at least 100 field-goal attempts to stabilize their shot-profile inputs. The workflow is implemented in Python with pandas, DuckDB, scikit-learn, Plotly, and Streamlit.</p>
+      <p><code>player and shot data → feature engineering → PCA → player archetypes → team archetype mix → team style fit → cluster value model → recommendations</code></p>
+
+      <h2>Limitations</h2>
+      <p>This is an offensive-only, single-season model. Unsupervised clusters are descriptive and sensitive to feature selection, scaling, and the chosen number of groups. The 100-attempt threshold excludes low-volume players, and cluster-specific team samples are small. Recommendation coefficients can reveal useful patterns, but they do not isolate causal player impact or replace film, defensive evaluation, lineup context, health, salary, and organizational priorities.</p>
+    </main>
+  </body>
+</html>

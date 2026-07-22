@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NBA and G League Affiliate Style | Christian Mowser</title>
+    <link rel="stylesheet" href="../assets/styles.css" />
+  </head>
+  <body>
+    <header class="project-hero">
+      <div class="inner">
+        <a class="back-link" href="../index.html">← Back to portfolio</a>
+        <p class="project-meta">Similarity modeling · NBA and G League · 2024-25</p>
+        <h1>Which G League Teams Stylistically Mirror Their NBA Counterparts?</h1>
+      </div>
+    </header>
+    <main class="case-study">
+      <p>While NBA teams may use their G-League affiliates for a wide range of purposes, I wanted to explore which G-League teams most strongly mirrored the style of play of their NBA counterparts?</p>
+
+      <h2>Major Conclusions:</h2>
+      <ul>
+        <li>Closest NBA match: Raptors 905–Toronto and Texas–Dallas.</li>
+        <li>Second-closest: South Bay–Los Angeles Lakers.</li>
+        <li>Top-five match: Memphis–Memphis, Santa Cruz–Golden State, Motor City–Detroit, and Indiana–Indiana.</li>
+      </ul>
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/report-images/style-000.png" alt="The clearest NBA and G League style mirrors" />
+      </figure>
+      <p>While untested, I would hypothesize that the G-League teams that most-closely resemble their NBA counterparts stylistically, have greater success in calling up their players to the NBA team and having them contribute broadly. On the other hand, clubs that do not mirror their NBA-affiliate may do so to specifically develop individual players, providing a more individually-focused approach.</p>
+
+      <h2>How the Strongest Pairs Aligned</h2>
+      <p>Lower values indicate closer style alignment.</p>
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/report-images/style-001.png" alt="Style-category distances for the strongest affiliate pairs" />
+      </figure>
+
+      <h2>Where the Bottom Affiliates Diverged</h2>
+      <p>Seven affiliates ranked 25th or lower among their G League team’s 30 NBA comparisons.</p>
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/report-images/style-002.png" alt="Style-category distances for the least-aligned affiliate pairs" />
+      </figure>
+
+      <h2>Methodology</h2>
+      <ul>
+        <li>Each G League team was compared with all 30 NBA teams.</li>
+        <li>Style categories: tempo, creation/possession priorities, offensive shot selection, and opponent-adjusted defensive shot location.</li>
+        <li>Metrics were standardized within each league; the four categories received equal weight.</li>
+        <li>Wins, ratings, shooting percentages, and other outcome or efficiency measures were excluded.</li>
+      </ul>
+
+      <h2>Limitations</h2>
+      <ul>
+        <li>Film was not used as a supplement; Actions, sets and schemes were not compared.</li>
+        <li>One regular season cannot establish persistent organizational identity.</li>
+        <li>Roster movement, assignments, injuries, and coaching changes are not modeled.</li>
+        <li>Style similarity is not a measure of development quality.</li>
+      </ul>
+
+      <h2>How this research could be expanded:</h2>
+      <ul>
+        <li>Supplement data-driven conclusions with film analysis, to better hone in which teams stylistically match.</li>
+        <li>Analyze roster construction between the clubs, to see if the makeup of teams match the parent club.</li>
+      </ul>
+
+      <h2>Appendix A: Full-League Style Distance</h2>
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/report-images/style-003.png" alt="Affiliate style alignment across the full G League" />
+      </figure>
+
+      <h2>Appendix B: Raw Stylistic Distributions, NBA &amp; G-League</h2>
+      <figure class="dashboard-preview">
+        <img class="report-visual" src="../assets/report-images/style-004.png" alt="Raw NBA and G League style distributions" />
+      </figure>
+
+      <h2>Appendix C: Complete Rankings Chart</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>G League Team</th><th>NBA Affiliate</th><th>Affiliate Rank</th><th>Style Distance</th></tr></thead>
+          <tbody>
+            <tr><td>Raptors 905</td><td>Toronto Raptors</td><td>1</td><td>0.626</td></tr>
+            <tr><td>Texas Legends</td><td>Dallas Mavericks</td><td>1</td><td>0.886</td></tr>
+            <tr><td>South Bay Lakers</td><td>Los Angeles Lakers</td><td>2</td><td>0.593</td></tr>
+            <tr><td>Memphis Hustle</td><td>Memphis Grizzlies</td><td>4</td><td>0.882</td></tr>
+            <tr><td>Santa Cruz Warriors</td><td>Golden State Warriors</td><td>4</td><td>1.032</td></tr>
+            <tr><td>Motor City Cruise</td><td>Detroit Pistons</td><td>5</td><td>0.74</td></tr>
+            <tr><td>Indiana Mad Ants</td><td>Indiana Pacers</td><td>5</td><td>0.834</td></tr>
+            <tr><td>San Diego Clippers</td><td>Los Angeles Clippers</td><td>6</td><td>0.789</td></tr>
+            <tr><td>Delaware Blue Coats</td><td>Philadelphia 76ers</td><td>6</td><td>0.877</td></tr>
+            <tr><td>Wisconsin Herd</td><td>Milwaukee Bucks</td><td>6</td><td>1.032</td></tr>
+            <tr><td>Cleveland Charge</td><td>Cleveland Cavaliers</td><td>7</td><td>0.971</td></tr>
+            <tr><td>Oklahoma City Blue</td><td>Oklahoma City Thunder</td><td>8</td><td>0.866</td></tr>
+            <tr><td>Valley Suns</td><td>Phoenix Suns</td><td>8</td><td>1.429</td></tr>
+            <tr><td>Greensboro Swarm</td><td>Charlotte Hornets</td><td>10</td><td>1.067</td></tr>
+            <tr><td>Rip City Remix</td><td>Portland Trail Blazers</td><td>10</td><td>1.194</td></tr>
+            <tr><td>Salt Lake City Stars</td><td>Utah Jazz</td><td>12</td><td>1.041</td></tr>
+            <tr><td>Sioux Falls Skyforce</td><td>Miami Heat</td><td>14</td><td>0.804</td></tr>
+            <tr><td>Birmingham Squadron</td><td>New Orleans Pelicans</td><td>14</td><td>1.255</td></tr>
+            <tr><td>Austin Spurs</td><td>San Antonio Spurs</td><td>18</td><td>1.098</td></tr>
+            <tr><td>Iowa Wolves</td><td>Minnesota Timberwolves</td><td>18</td><td>1.187</td></tr>
+            <tr><td>Stockton Kings</td><td>Sacramento Kings</td><td>19</td><td>1.264</td></tr>
+            <tr><td>Westchester Knicks</td><td>New York Knicks</td><td>19</td><td>1.606</td></tr>
+            <tr><td>Osceola Magic</td><td>Orlando Magic</td><td>23</td><td>1.236</td></tr>
+            <tr><td>Maine Celtics</td><td>Boston Celtics</td><td>25</td><td>1.359</td></tr>
+            <tr><td>Capital City Go-Go</td><td>Washington Wizards</td><td>26</td><td>1.552</td></tr>
+            <tr><td>Rio Grande Valley Vipers</td><td>Houston Rockets</td><td>26</td><td>1.842</td></tr>
+            <tr><td>College Park Skyhawks</td><td>Atlanta Hawks</td><td>28</td><td>1.415</td></tr>
+            <tr><td>Grand Rapids Gold</td><td>Denver Nuggets</td><td>28</td><td>2.097</td></tr>
+            <tr><td>Windy City Bulls</td><td>Chicago Bulls</td><td>29</td><td>1.775</td></tr>
+            <tr><td>Long Island Nets</td><td>Brooklyn Nets</td><td>30</td><td>1.789</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>
