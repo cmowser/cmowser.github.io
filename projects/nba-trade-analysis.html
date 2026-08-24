@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NBA Trade Analysis | Christian Mowser</title>
+    <link rel="stylesheet" href="../assets/styles.css" />
+  </head>
+  <body>
+    <header class="project-hero">
+      <div class="inner">
+        <a class="back-link" href="../index.html">&larr; Back to portfolio</a>
+        <p class="project-meta">Interactive tool &middot; NBA &middot; 2025-26</p>
+        <h1>NBA On-Court Production Trade Balancer</h1>
+        <p class="lede">A Streamlit application for exploring hypothetical NBA trades by placing current-season player production and projected draft compensation on a common scale.</p>
+        <div class="actions">
+          <a class="button primary" href="https://nbatradeanalysis.streamlit.app/" target="_blank" rel="noopener noreferrer">Open Live App</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="case-study">
+      <figure class="dashboard-preview">
+        <a href="https://nbatradeanalysis.streamlit.app/" target="_blank" rel="noopener noreferrer">
+          <img class="report-visual" src="../assets/nba_trade_analysis_app.png" alt="NBA trade analysis Streamlit app interface" />
+        </a>
+        <figcaption>The app evaluates proposed player and pick packages, then suggests additional compensation to reduce the modeled production imbalance.</figcaption>
+      </figure>
+
+      <h2>Project question</h2>
+      <p>When two teams discuss a hypothetical trade, how balanced is the exchange if current on-court production and draft compensation are measured on the same transparent scale?</p>
+
+      <h2>Executive summary</h2>
+      <p>This application evaluates player packages, draft-pick packages, and combined packages for two-team NBA trade scenarios. It estimates the production-equivalent value each side sends and receives, then identifies whether either team has a modeled advantage or needs additional compensation.</p>
+      <p>The tool is deliberately scoped as a decision-support lens, not a complete trade-value model. It measures demonstrated on-court production and historically calibrated pick value while leaving contracts, age, health, upside, salary matching, pick protections, roster fit, and team direction outside the model.</p>
+
+      <div class="capability-grid">
+        <article>
+          <h3>Player value</h3>
+          <p>Combines scoring load, scoring efficiency, playmaking, rebounding, defensive events, and plus-minus, with role and sample-size adjustments.</p>
+        </article>
+        <article>
+          <h3>Draft value</h3>
+          <p>Groups first- and second-round picks into projected tiers calibrated from historical trades where draft compensation offset measurable player production.</p>
+        </article>
+        <article>
+          <h3>Trade balancing</h3>
+          <p>Searches precomputed player, pick, and hybrid package catalogues to suggest additions that reduce the modeled imbalance.</p>
+        </article>
+      </div>
+
+      <h2>How the app works</h2>
+      <p>Users choose Team A and Team B, select players and draft picks in the proposed deal, and run either an evaluation or a balancing recommendation. The output reports each team's player value sent, pick value sent, value received, residual, and any suggested additions.</p>
+      <p>The app supports three balancing modes:</p>
+      <ul class="feature-list">
+        <li><strong>Player matching:</strong> prioritizes similarly valued players before using picks where needed.</li>
+        <li><strong>Best fit:</strong> searches player, pick, and combined packages for the closest overall balance.</li>
+        <li><strong>Picks first:</strong> attempts to resolve imbalance with draft compensation before adding more players.</li>
+      </ul>
+
+      <h2>Model design</h2>
+      <p>Player production is standardized against the historical population and blended into a quality score. Extreme z-scores are capped to prevent one unusual statistic from dominating the result. Reliability is based on estimated possessions, and role capacity is based on minutes per game so small-sample or limited-role players are discounted.</p>
+      <p>Multi-player packages include a roster-slot adjustment: the most valuable player contributes full value, while additional players must clear a replacement-style threshold before adding meaningful package value.</p>
+
+      <h2>Data scope</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Area</th><th>Scope</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Current app season</td><td>2025-26 NBA roster snapshot and current-season production inputs.</td></tr>
+            <tr><td>Eligible players</td><td>Players with at least 100 minutes and the required finalized production inputs.</td></tr>
+            <tr><td>Historical calibration</td><td>Usable transaction and production history from 1985-86 through 2018-19, excluding 2000-01 because of incomplete team-stat data.</td></tr>
+            <tr><td>Draft assets</td><td>First- and second-round picks grouped into projected value tiers for 2027, 2028, and 2029.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>What is out of scope</h2>
+      <ul class="feature-list">
+        <li>Contract salary, length, options, guarantees, and salary matching.</li>
+        <li>Age, injuries, upside, prospect development, and team control.</li>
+        <li>Positional need, roster fit, playoff utility, and coaching context.</li>
+        <li>Luxury tax, cap mechanics, ownership constraints, and trade legality.</li>
+        <li>Pick protections, swaps, conveyance conditions, and Stepien Rule restrictions.</li>
+        <li>Whether a trade is realistic, advisable, or likely to be accepted.</li>
+      </ul>
+
+      <h2>How to interpret it</h2>
+      <p>The output should be read as <strong>production-equivalent balance</strong>. A positive residual means a team receives more modeled production-equivalent value than it sends. A negative residual means that, on this narrow scale, additional compensation is required. This does not mean the model knows who wins a real NBA trade.</p>
+
+      <div class="actions bottom-actions">
+        <a class="button primary" href="https://nbatradeanalysis.streamlit.app/" target="_blank" rel="noopener noreferrer">Open Live App</a>
+        <a class="button" href="../index.html">Back to Portfolio</a>
+      </div>
+    </main>
+  </body>
+</html>
